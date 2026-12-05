@@ -108,6 +108,7 @@ import { FileExplorer } from "spinal-env-viewer-plugin-documentation-service/dis
 import { FileSystem } from "spinal-core-connectorjs_type";
 import documentCreate from "./documentcreate";
 import viewerBtn from "./viewerBtn";
+import { hubFileUrl } from "../../../../services/hubFileUrl";
 
 export default {
   name: "Documentation",
@@ -153,7 +154,7 @@ export default {
             document.body.removeChild(element);
           } else {
             var element = document.createElement("a");
-            element.setAttribute("href", "/sceen/_?u=" + path._server_id);
+            element.setAttribute("href", hubFileUrl(path._server_id));
             element.setAttribute("download", file.name);
             element.click();
           }

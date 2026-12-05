@@ -34,7 +34,7 @@ with this file. If not, see
       {{ message }}
       <img
         v-if="(type == 'img' || type == 'view') && image != false"
-        :src="`/sceen/_?u=${image}`"
+        :src="fileUrl(image)"
         alt="image"
         class="spl-message-image"
       />
@@ -72,6 +72,7 @@ with this file. If not, see
 
 <script>
 import moment from 'moment';
+import { hubFileUrl } from '../../../../services/hubFileUrl';
 
 export default {
   name: 'NodeNotesMessage',
@@ -95,6 +96,9 @@ export default {
   },
 
   methods: {
+    fileUrl(id) {
+      return hubFileUrl(id);
+    },
     DateFormat(date) {
       return moment(date).format('MMMM Do YYYY, h:mm:ss a');
     },
@@ -162,7 +166,7 @@ export default {
 
     downloadImage() {
       var element = document.createElement('a');
-      element.setAttribute('href', '/sceen/_?u=' + this.image);
+      element.setAttribute('href', hubFileUrl(this.image));
       element.setAttribute('download', this.image_name);
       element.click();
     },

@@ -314,6 +314,7 @@ import { EventBus } from '../../../services/event';
 import excelManager from 'spinal-env-viewer-plugin-excel-manager-service';
 import fileSaver from 'file-saver';
 import { serviceDocumentation } from 'spinal-env-viewer-plugin-documentation-service';
+import { hubFileUrl } from '../../../services/hubFileUrl';
 
 export default {
   components: {
@@ -542,7 +543,7 @@ export default {
             document.body.removeChild(element);
           } else {
             var element = document.createElement('a');
-            element.setAttribute('href', '/sceen/_?u=' + path._server_id);
+            element.setAttribute('href', hubFileUrl(path._server_id));
             element.setAttribute('download', file.name);
             element.click();
           }

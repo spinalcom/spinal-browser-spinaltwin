@@ -182,6 +182,7 @@ import { FileSystem } from 'spinal-core-connectorjs_type';
 import { FileExplorer } from 'spinal-env-viewer-plugin-documentation-service/dist/Models/FileExplorer';
 import { EventBus } from '../../../../services/event';
 import { serviceDocumentation } from 'spinal-env-viewer-plugin-documentation-service';
+import { hubFileUrl } from '../../../../services/hubFileUrl';
 
 const axios = require('axios');
 
@@ -382,7 +383,7 @@ export default {
       const file = this.docAt(id);
       file._ptr.load((path) => {
         // this.srcP = `/sceen/_?u=${path._server_id}`;
-        let srcP = `/sceen/_?u=${path._server_id}`;
+        let srcP = hubFileUrl(path._server_id);
 
         EventBus.$emit('document-viewer-mode', {
           document: srcP,
@@ -410,7 +411,7 @@ export default {
       const file = this.docAt(id);
       file._ptr.load((path) => {
         var element = document.createElement('a');
-        element.setAttribute('href', '/sceen/_?u=' + path._server_id);
+        element.setAttribute('href', hubFileUrl(path._server_id));
         element.setAttribute('download', file.name);
         element.click();
       });
