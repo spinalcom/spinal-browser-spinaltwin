@@ -242,6 +242,7 @@ import ticketcreate from './ticketcreate.vue';
 import headerBarVue from './headerBar.vue';
 import documentcreateVue from './documentcreate.vue';
 import createDate from './createDate.vue';
+import { hubFileUrl } from '../../../services/hubFileUrl';
 export default {
   components: {
     'message-component': messageComponent,
@@ -354,7 +355,7 @@ export default {
             document.body.removeChild(element);
           } else {
             var element = document.createElement('a');
-            element.setAttribute('href', '/sceen/_?u=' + path._server_id);
+            element.setAttribute('href', hubFileUrl(path._server_id));
             element.setAttribute('download', file.name);
             element.click();
           }

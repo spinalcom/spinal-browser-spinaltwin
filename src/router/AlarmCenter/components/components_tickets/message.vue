@@ -66,7 +66,7 @@ with this file. If not, see
       <div class="text-image">
         <div class="img_texte" style="float: right">{{ message }}</div>
         <img
-          :src="`/sceen/_?u=${image}`"
+          :src="fileUrl(image)"
           alt="image"
           style="width: 200px; height: 200px; border-radius: 10px; float: right"
         />
@@ -98,6 +98,7 @@ with this file. If not, see
 <script>
 import { MESSAGE_TYPES } from 'spinal-models-documentation';
 import actionBtnVue from './actionsBtn.vue';
+import { hubFileUrl } from '../../../../services/hubFileUrl';
 
 export default {
   name: 'message',
@@ -126,6 +127,9 @@ export default {
     }, 500);
   },
   methods: {
+    fileUrl(id) {
+      return hubFileUrl(id);
+    },
     chargeImg() {
       if (this.file) {
         this.file.load((f) => {
@@ -139,7 +143,7 @@ export default {
 
     download() {
       var element = document.createElement('a');
-      element.setAttribute('href', '/sceen/_?u=' + this.image);
+      element.setAttribute('href', hubFileUrl(this.image));
       element.setAttribute('download', this.info.name.get());
       element.click();
     },
